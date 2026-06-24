@@ -38,7 +38,7 @@ export function About() {
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--ink-3)]">— About</p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="font-serif leading-tight text-gradient whitespace-pre-line" style={{ fontSize: 'var(--text-h2)' }}>
+              <h2 className="font-serif leading-tight text-white whitespace-pre-line" style={{ fontSize: 'var(--text-h2)' }}>
                 {aboutData.heading}
               </h2>
             </Reveal>

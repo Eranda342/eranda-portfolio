@@ -75,7 +75,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 40, filter: 'blur(12px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-            className="block text-gradient"
+            className="block text-white"
           >
             {firstName}
           </motion.span>

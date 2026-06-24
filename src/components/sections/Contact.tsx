@@ -28,7 +28,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <h2 className="font-serif text-5xl sm:text-7xl lg:text-8xl leading-[0.95] text-center text-gradient">
+          <h2 className="font-serif text-5xl sm:text-7xl lg:text-8xl leading-[0.95] text-center text-white">
             Open to
           </h2>
           <h2 className="font-serif italic text-5xl sm:text-7xl lg:text-8xl leading-[0.95] text-center text-gradient-accent mt-2">

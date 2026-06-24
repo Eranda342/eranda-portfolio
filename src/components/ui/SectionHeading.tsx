@@ -16,7 +16,7 @@ export function SectionHeading({ label, title, className, ...props }: SectionHea
         </p>
       </Reveal>
       <Reveal delay={0.05}>
-        <h2 className="font-serif text-4xl sm:text-6xl leading-tight max-w-3xl text-gradient">
+        <h2 className="font-serif text-4xl sm:text-6xl leading-tight max-w-3xl text-white">
           {title}
         </h2>
       </Reveal>
