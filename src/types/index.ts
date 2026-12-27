@@ -6,7 +6,8 @@ export type Project = {
   liveUrl: string;
   techStack: string[];
   featured?: boolean;
-  category?: "featured" | "fullstack" | "frontend" | "backend" | "ai";
+  category?: "featured" | "fullstack" | "frontend" | "backend";
+  ownership?: "Individual Final-Year Project" | "Group Project" | "Personal Project";
   
   // Deep Case Study fields (for Featured/Tier 1)
   problem?: string;

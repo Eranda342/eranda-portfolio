@@ -7,35 +7,35 @@ const steps = [
     title: 'Problem Discovery', 
     desc: 'Understanding requirements, researching user needs, and defining project goals.', 
     tech: ['Requirements Gathering', 'User Research', 'Figma'],
-    image: '/projects/process_step_1.png'
+    image: '/projects/process_step_1.jpg'
   },
   { 
     id: 2, 
     title: 'System Design', 
     desc: 'Designing database structures, APIs, workflows, and system architecture.', 
     tech: ['Architecture', 'UML', 'Database Design'],
-    image: '/projects/process_step_2.png'
+    image: '/projects/process_step_2.jpg'
   },
   { 
     id: 3, 
     title: 'Development', 
     desc: 'Building frontend and backend systems using modern web technologies.', 
     tech: ['React', 'TypeScript', 'Node.js', 'Tailwind CSS'],
-    image: '/projects/process_step_3.png'
+    image: '/projects/process_step_3.jpg'
   },
   { 
     id: 4, 
     title: 'Testing & Optimization', 
     desc: 'Debugging, improving performance, responsiveness, and security.', 
     tech: ['Lighthouse', 'Jest', 'Performance Profiling'],
-    image: '/projects/process_step_4.png'
+    image: '/projects/process_step_4.jpg'
   },
   { 
     id: 5, 
     title: 'Deployment & Continuous Learning', 
     desc: 'Deploying applications to cloud environments and continuously improving them.', 
     tech: ['Docker', 'Azure', 'CI/CD'],
-    image: '/projects/process_step_5.png'
+    image: '/projects/process_step_5.jpg'
   },
 ];
 
@@ -81,6 +81,8 @@ export function EngineeringProcess() {
                <motion.img 
                  src={step.image} 
                  alt={step.title} 
+                 loading="lazy"
+                 decoding="async"
                  style={{ scale: imageScale }}
                  className="w-full h-full object-cover" 
                />
@@ -169,7 +171,7 @@ export function EngineeringProcess() {
                </h3>
                
                <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden border border-white/10 shadow-lg mt-2">
-                  <img src={s.image} alt={s.title} className="w-full h-full object-cover" />
+                  <img src={s.image} alt={s.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-[#02040a]/20" />
                </div>
 

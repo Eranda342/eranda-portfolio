@@ -41,7 +41,7 @@ export function EngineeringHighlights() {
     <section className="relative py-20">
       <Container>
         <SectionHeading 
-          label="Capabilities" 
+          label="Core Focus" 
           title="Engineering Highlights" 
         />
         

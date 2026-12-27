@@ -5,7 +5,7 @@ import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { siteConfig } from '../../config/site';
 import { socialLinks } from '../../config/navigation';
 import { Button } from '../ui/Button';
-import photo from '../../imports/Me.png';
+import photo from '../../imports/Me-optimized.jpg';
 
 const ParticleNetwork = lazy(() => import('../webgl/ParticleNetwork').then(m => ({ default: m.ParticleNetwork })));
 
@@ -67,7 +67,7 @@ export function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
-          Available for opportunities · 2026
+          Available for graduate opportunities
         </motion.div>
 
         <h1 className="mt-8 font-serif tracking-tight leading-[0.95] max-w-4xl" style={{ fontSize: 'var(--text-h1)' }}>
@@ -96,8 +96,8 @@ export function Hero() {
           className="mt-7 max-w-xl text-[17px] sm:text-lg leading-relaxed"
           style={{ color: '#E2E8F0' }}
         >
-          Final-Year Computer Science Student. Building scalable web applications, AI-powered systems, 
-          and modern digital experiences. Passionate about full-stack engineering and modern software architecture.
+          Computer Science Graduate. Building scalable web applications
+          and modern digital experiences. Focused on full-stack development and clean software architecture.
         </motion.p>
 
         <motion.div
@@ -141,6 +141,8 @@ export function Hero() {
             <ImageWithFallback
               src={photo}
               alt={`${siteConfig.name} — portrait`}
+              width={1000}
+              height={1333}
               loading="eager"
               fetchPriority="high"
               decoding="sync"

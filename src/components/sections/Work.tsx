@@ -151,9 +151,16 @@ export function FeaturedProjectCard({ p }: { p: Project }) {
         <div className="lg:w-[45%] p-8 lg:p-10 flex flex-col relative bg-[#050816]/30">
           <div className="flex items-start justify-between gap-4 mb-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 mb-4 rounded-full glass text-[11px] font-mono text-[var(--accent)] border border-[var(--accent)]/20 shadow-[0_0_10px_rgba(0,229,255,0.1)]">
-                <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-75" /><span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--accent)]" /></span>
-                Featured Project
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full glass text-[11px] font-mono text-[var(--accent)] border border-[var(--accent)]/20 shadow-[0_0_10px_rgba(0,229,255,0.1)]">
+                  <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-75" /><span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--accent)]" /></span>
+                  Featured Project
+                </div>
+                {p.ownership && (
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-[var(--ink-1)]">
+                    {p.ownership}
+                  </span>
+                )}
               </div>
               <h3 className="font-serif text-3xl text-[var(--ink-0)] leading-tight">{p.title}</h3>
             </div>
@@ -285,7 +292,14 @@ export function ProjectCard({ p }: { p: Project }) {
         {/* Info Bottom */}
         <div className="p-6 sm:p-8 flex flex-col flex-1 relative bg-[#050816]/30">
           <div className="flex items-start justify-between gap-4 mb-4">
-            <h3 className="font-serif text-2xl text-[var(--ink-0)] leading-tight">{p.title}</h3>
+            <div className="flex flex-col gap-2">
+              {p.ownership && (
+                <span className="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-[var(--accent)]">
+                  {p.ownership}
+                </span>
+              )}
+              <h3 className="font-serif text-2xl text-[var(--ink-0)] leading-tight">{p.title}</h3>
+            </div>
             <div className="flex items-center gap-2">
               {p.githubUrl && p.githubUrl !== '#' && (
                 <a href={p.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub" className="h-8 w-8 rounded-full glass flex items-center justify-center hover:bg-white/10 text-[var(--ink-2)] hover:text-white transition-colors">

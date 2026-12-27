@@ -4,5 +4,5 @@ export const socials = {
   email: 'mailto:erandabuddhika007@gmail.com',
   phone: '+94703143229',
   resume: '/files/Eranda_Buddhika_Resume.pdf',
-  portfolio: 'https://eranda.dev',
+  portfolio: 'https://eranda.tech',
 };

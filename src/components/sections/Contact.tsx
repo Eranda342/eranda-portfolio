@@ -22,7 +22,7 @@ export function Contact() {
           <div className="flex flex-col items-center mb-8">
              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-[#00E5FF]/30 shadow-[0_0_15px_rgba(0,229,255,0.15)]">
                 <div className="w-2 h-2 rounded-full bg-[#00E5FF] animate-pulse" />
-                <span className="text-xs font-mono text-white tracking-wider">Available for Internships • 2026</span>
+                <span className="text-xs font-mono text-white tracking-wider">Open to Graduate Opportunities</span>
              </div>
           </div>
         </Reveal>
@@ -38,7 +38,7 @@ export function Contact() {
         
         <Reveal delay={0.15}>
           <p className="mt-8 text-lg text-[var(--ink-2)] text-center max-w-2xl mx-auto leading-relaxed">
-            Final-year Computer Science student seeking internship and graduate software engineering opportunities. Open to collaborations, innovative projects, and conversations about technology.
+            Computer Science graduate seeking graduate and entry-level software development opportunities. Open to collaborations, practical projects, and conversations about software engineering.
           </p>
         </Reveal>
 
@@ -50,7 +50,7 @@ export function Contact() {
               </div>
               <div className="flex flex-col">
                  <span className="text-sm font-semibold text-white">Location</span>
-                 <span className="text-xs text-slate-400 mt-1">Colombo, Sri Lanka</span>
+                 <span className="text-xs text-slate-400 mt-1">Sri Lanka</span>
               </div>
             </div>
             
@@ -70,7 +70,7 @@ export function Contact() {
               </div>
               <div className="flex flex-col">
                  <span className="text-sm font-semibold text-white">Status</span>
-                 <span className="text-xs text-slate-400 mt-1 leading-relaxed">Seeking Internship<br/>Opportunities</span>
+                 <span className="text-xs text-slate-400 mt-1 leading-relaxed">Seeking Graduate /<br/>Entry-Level Roles</span>
               </div>
             </div>
           </div>
@@ -88,7 +88,7 @@ export function Contact() {
             </a>
 
             <a
-              href="/files/Eranda_Buddhika_Resume.pdf"
+              href={socialLinks.resume}
               download
               className="group relative inline-flex items-center gap-4 px-8 py-4 rounded-full bg-white/5 border border-white/10 hover:border-[#00E5FF]/50 hover:bg-[#00E5FF]/10 shadow-[0_0_20px_rgba(0,0,0,0.5)] transition-all duration-300 w-full sm:w-1/2 justify-center"
             >
@@ -103,7 +103,7 @@ export function Contact() {
             {socials.map((s) => {
               const Icon = s.icon;
               return (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="group glass p-5 flex items-center justify-between hover-lift rounded-2xl border border-white/5 hover:border-[#00E5FF]/30 transition-all">
+                <a key={s.label} href={s.href} {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} className="group glass p-5 flex items-center justify-between hover-lift rounded-2xl border border-white/5 hover:border-[#00E5FF]/30 transition-all">
                   <div className="flex items-center gap-4">
                     <Icon className="h-5 w-5 text-[var(--ink-2)] group-hover:text-[#00E5FF] transition-colors" />
                     <div>

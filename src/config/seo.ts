@@ -19,8 +19,6 @@ export const seo = {
     ],
   },
   twitter: {
-    handle: '@yourhandle',
-    site: '@yourhandle',
     cardType: 'summary_large_image',
   },
 };

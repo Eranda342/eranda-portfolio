@@ -14,7 +14,7 @@ const journeyData = [
       <>
         <h4 className="text-lg font-semibold text-[var(--ink-0)] mb-1">BSc (Hons) Computer Science</h4>
         <p className="text-sm text-[var(--ink-2)] mb-4">NSBM Green University<br/>Degree awarded by University of Plymouth (UK)</p>
-        <p className="text-sm font-mono text-[var(--accent)] mb-6">Expected Graduation: 2026</p>
+        <p className="text-sm font-mono text-[var(--accent)] mb-6">Graduated: December 4, 2026</p>
         <h5 className="text-sm font-semibold text-[var(--ink-1)] mb-3">Relevant Areas:</h5>
         <ul className="space-y-2">
           {['Software Engineering', 'Web Development', 'Database Systems', 'Cloud Computing', 'Human Computer Interaction'].map(item => (
@@ -56,7 +56,7 @@ const journeyData = [
       <div className="space-y-6">
         <ul className="space-y-3">
           {[
-            'Seeking Software Engineering Internship opportunities',
+            'Seeking graduate / entry-level software development opportunities',
             'Expanding Full-Stack Development expertise',
             'Building scalable web applications',
             'Learning modern backend and cloud technologies',
@@ -102,7 +102,7 @@ export function Experience() {
         />
         <div className="max-w-3xl mb-12 -mt-8">
           <p className="text-lg text-[var(--ink-2)] leading-relaxed">
-            Final-year Computer Science student focused on full-stack development, real-world software projects, and continuous learning.
+            Computer Science graduate focused on full-stack development, practical software projects, and continuous learning.
           </p>
         </div>
 

@@ -4,9 +4,10 @@ export const projects: Project[] = [
   {
     featured: true,
     category: 'featured',
+    ownership: 'Individual Final-Year Project',
     title: 'AgroBridge – Smart Paddy Stock & Supply Management System',
     description: 'A full-stack agricultural marketplace connecting verified farmers and mill owners through a centralized digital platform.',
-    screenshot: '/projects/agrobridge.jpeg',
+    screenshot: '/projects/agrobridge_opt.jpg',
     githubUrl: 'https://github.com/Eranda342/Smart-Paddy-Stock-Supply-Management-System.git',
     liveUrl: '',
     techStack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'JWT', 'Cloudinary', 'Microsoft Azure'],
@@ -15,7 +16,7 @@ export const projects: Project[] = [
     features: ['Real-time bidding', 'Role-based access control', 'Transport management', 'PDF & Excel exports', 'Responsive dashboard'],
     metrics: [
       'Jan 2026 – May 2026',
-      'Academic Project',
+      'Individual Final-Year Project',
       'Full-Stack Developer',
       'MERN Stack',
     ],
@@ -26,8 +27,9 @@ export const projects: Project[] = [
   {
     title: 'Eranda Portfolio',
     category: 'frontend',
+    ownership: 'Personal Project',
     description: 'Production-grade developer portfolio featuring cinematic glassmorphism UI, responsive layouts, smooth scrolling, interactive animations, and modern frontend architecture built for performance and accessibility.',
-    screenshot: '/projects/Eranda_portfolio.jpeg',
+    screenshot: '/projects/Eranda_portfolio_opt.jpg',
     githubUrl: 'https://github.com/Eranda342/eranda-portfolio.git',
     liveUrl: 'https://eranda.tech',
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vite'],
@@ -37,7 +39,8 @@ export const projects: Project[] = [
   {
     title: 'FurnitureViz — Room Designer',
     category: 'frontend',
-    description: 'A professional 2D and 3D furniture visualization platform for interior designers. Create room layouts on a 2D canvas, preview them in an interactive 3D environment, manage furniture catalogs, upload custom 3D models, and save or load complete design projects.',
+    ownership: 'Group Project',
+    description: 'A group project building a 2D and 3D furniture visualization platform for interior designers. Supports creating room layouts on a 2D canvas, previewing them in an interactive 3D environment, managing furniture catalogs, uploading custom 3D models, and saving or loading design projects.',
     screenshot: '/projects/furnitureviz.png',
     githubUrl: 'https://github.com/Eranda342/FurnitureViz',
     liveUrl: '',

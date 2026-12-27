@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: 'Eranda Buddhika',
-  role: 'Software Engineer',
-  location: 'Colombo, Sri Lanka',
-  description: 'A quiet builder, focused on craft. Specializing in Full-Stack Development and scalable systems.',
+  role: 'Full-Stack Developer',
+  location: 'Sri Lanka',
+  description: 'Computer Science Graduate and Full-Stack Developer based in Sri Lanka, focused on scalable web applications and clean software architecture.',
   url: 'https://eranda.tech',
   ogImage: '/og.png',
 };

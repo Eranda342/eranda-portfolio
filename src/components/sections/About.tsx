@@ -7,7 +7,7 @@ import { useInViewMount } from '../../hooks/useInViewMount';
 import { aboutData } from '../../data/about';
 import { siteConfig } from '../../config/site';
 import { Container } from '../ui/Container';
-import photo from '../../imports/Me.png';
+import photo from '../../imports/Me-optimized.jpg';
 
 const WaveBackground = lazy(() => import('../webgl/WaveBackground').then(m => ({ default: m.WaveBackground })));
 
@@ -56,7 +56,9 @@ export function About() {
           {/* ── RIGHT COLUMN: paragraphs + metric cards ── */}
           <div className="lg:col-span-5 flex flex-col gap-8">
             <Reveal delay={0.05}>
-              <p className="text-xl sm:text-2xl leading-[1.55] text-[var(--ink-1)] font-serif max-w-[600px]" dangerouslySetInnerHTML={{ __html: aboutData.bioPrimary.replace('University of Plymouth', '<em className="text-[var(--accent)]">University of Plymouth</em>').replace('full-stack development', '<em className="text-[var(--accent-2)]">full-stack development</em>') }} />
+              <p className="text-xl sm:text-2xl leading-[1.55] text-[var(--ink-1)] font-serif max-w-[600px]">
+                Computer Science graduate from the <em className="text-[var(--accent)]">University of Plymouth</em> (NSBM Green University). Specializing in <em className="text-[var(--accent-2)]">full-stack development</em>, modern web applications, scalable systems, and clean architecture.
+              </p>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="text-base sm:text-lg leading-[1.8] text-[var(--ink-2)] max-w-[600px]">
@@ -69,7 +71,7 @@ export function About() {
                   <div
                     key={s.v}
                     className="glass rounded-2xl p-5 flex flex-col justify-center"
-                    style={{ border: '1px solid rgba(99,102,241,0.20)' }}
+                    style={{ border: '1px solid rgba(34,211,238,0.20)' }}
                   >
                     <div
                       className="font-serif text-xl sm:text-2xl leading-tight"
@@ -96,6 +98,8 @@ export function About() {
                     <ImageWithFallback
                       src={photo}
                       alt={siteConfig.name}
+                      width={1000}
+                      height={1333}
                       loading="lazy"
                       decoding="async"
                       className="absolute inset-0 h-full w-full object-cover object-top"
@@ -110,7 +114,7 @@ export function About() {
                     <div
                       className="absolute inset-0 pointer-events-none"
                       style={{
-                        background: 'linear-gradient(170deg, rgba(99,102,241,0.12) 0%, rgba(168,85,247,0.10) 60%, rgba(99,102,241,0.07) 100%)',
+                        background: 'linear-gradient(170deg, rgba(34,211,238,0.14) 0%, rgba(56,189,248,0.10) 60%, rgba(0,229,255,0.06) 100%)',
                         mixBlendMode: 'color',
                         maskImage: 'linear-gradient(to bottom, black 0%, black 40%, transparent 100%)',
                         WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 40%, transparent 100%)',

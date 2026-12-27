@@ -1,12 +1,21 @@
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 import { Github, Linkedin, Mail, Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { navigation, socialLinks } from '../../config/navigation';
 
 export function Nav() {
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 50);
@@ -48,7 +57,8 @@ export function Nav() {
             <button
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
-              className="md:hidden p-2 rounded-full hover:bg-white/5 transition-colors text-white/75 hover:text-white"
+              aria-expanded={open}
+              className="md:hidden p-2.5 rounded-full hover:bg-white/5 transition-colors text-white/75 hover:text-white"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -86,10 +96,13 @@ export function Nav() {
                   {l.label}
                 </motion.a>
               ))}
-              <div className="flex items-center gap-4 mt-8">
-                <a href={socialLinks.github} className="p-3 rounded-full glass"><Github className="h-5 w-5" /></a>
-                <a href={socialLinks.linkedin} className="p-3 rounded-full glass"><Linkedin className="h-5 w-5" /></a>
-                <a href={socialLinks.email} onClick={() => setOpen(false)} className="ml-auto inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black">
+              <div className="flex flex-wrap items-center gap-3 mt-8">
+                <a href={socialLinks.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="p-3 rounded-full glass"><Github className="h-5 w-5" /></a>
+                <a href={socialLinks.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="p-3 rounded-full glass"><Linkedin className="h-5 w-5" /></a>
+                <a href={socialLinks.resume} download onClick={() => setOpen(false)} className="inline-flex items-center gap-2 px-5 py-3 rounded-full glass text-sm font-medium">
+                  Resume
+                </a>
+                <a href={socialLinks.email} onClick={() => setOpen(false)} className="ml-auto inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black text-sm font-medium">
                   <Mail className="h-4 w-4" /> Email
                 </a>
               </div>
