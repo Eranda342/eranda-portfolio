@@ -32,25 +32,25 @@ export function Nav() {
       >
         <div className={`relative flex items-center justify-between px-5 sm:px-7 py-3 rounded-full glass-nav ${isScrolled ? 'scrolled' : ''}`}>
           <a href="#top" className="flex items-center gap-3 group">
-            <div className="relative flex items-center justify-center h-8 w-8 rounded-full border-2 border-[#22d3ee]/80 shadow-[0_0_10px_rgba(34,211,238,0.2)] group-hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] transition-shadow bg-[#060c18]">
-              <span className="font-mono text-xs font-bold tracking-tight text-[#22d3ee]">EB</span>
+            <div className="relative flex items-center justify-center h-8 w-8 rounded-full border border-[var(--border-accent)] group-hover:border-[var(--accent)] transition-colors bg-[var(--surface)]">
+              <span className="font-mono text-xs font-bold tracking-tight text-[var(--accent)]">EB</span>
             </div>
           </a>
 
           <nav role="navigation" aria-label="Main navigation" className="hidden md:flex items-center gap-7 text-sm font-medium">
             {navigation.map((l) => (
-              <a key={l.href} href={l.href} className="relative group text-white/75 hover:text-[#22d3ee] transition-colors py-1">
+              <a key={l.href} href={l.href} className="relative group text-[#B8AFA4] hover:text-[var(--text-primary)] transition-colors py-1">
                 {l.label}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#22d3ee] transition-all duration-300 group-hover:w-full opacity-50 group-hover:opacity-100" />
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[var(--accent)] transition-all duration-300 group-hover:w-full opacity-70 group-hover:opacity-100" />
               </a>
             ))}
           </nav>
 
           <div className="flex items-center gap-3">
-            <a 
-              href={socialLinks.resume} 
-              download 
-              className="hidden md:inline-flex items-center justify-center px-6 py-2 text-sm font-medium text-white/90 bg-white/5 border border-white/10 rounded-full backdrop-blur-[20px] transition-all duration-300 hover:-translate-y-[2px] hover:shadow-[0_4px_20px_rgba(34,211,238,0.15)] hover:border-white/20 hover:text-white"
+            <a
+              href={socialLinks.resume}
+              download
+              className="hidden md:inline-flex items-center justify-center px-5 py-2 text-sm font-medium text-[var(--text-primary)] bg-[var(--surface)] border border-[var(--border)] rounded-full transition-all duration-300 hover:-translate-y-[1px] hover:border-[var(--border-accent)] hover:text-[var(--accent)]"
             >
               Resume
             </a>
@@ -58,7 +58,7 @@ export function Nav() {
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={open}
-              className="md:hidden p-2.5 rounded-full hover:bg-white/5 transition-colors text-white/75 hover:text-white"
+              className="md:hidden p-2.5 rounded-full hover:bg-[var(--surface-elevated)] transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -75,7 +75,7 @@ export function Nav() {
             transition={{ duration: 0.3 }}
             className="fixed inset-0 z-40 md:hidden"
           >
-            <div className="absolute inset-0 bg-[var(--bg-0)]/85 backdrop-blur-xl" onClick={() => setOpen(false)} />
+            <div className="absolute inset-0 bg-[var(--background)]/92 backdrop-blur-xl" onClick={() => setOpen(false)} />
             <motion.nav
               initial={{ y: -20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -102,7 +102,7 @@ export function Nav() {
                 <a href={socialLinks.resume} download onClick={() => setOpen(false)} className="inline-flex items-center gap-2 px-5 py-3 rounded-full glass text-sm font-medium">
                   Resume
                 </a>
-                <a href={socialLinks.email} onClick={() => setOpen(false)} className="ml-auto inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black text-sm font-medium">
+                <a href={socialLinks.email} onClick={() => setOpen(false)} className="ml-auto inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--text-inverse)] text-sm font-medium transition-colors">
                   <Mail className="h-4 w-4" /> Email
                 </a>
               </div>

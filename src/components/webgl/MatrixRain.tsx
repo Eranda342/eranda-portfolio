@@ -52,16 +52,16 @@ export function MatrixRain({ className = '' }: { className?: string }) {
       raf = requestAnimationFrame(tick);
       if (!inView.current) return;
       
-      ctx.fillStyle = 'rgba(10, 12, 16, 0.18)';
+      ctx.fillStyle = 'rgba(23, 23, 23, 0.2)';
       ctx.fillRect(0, 0, w, h);
       ctx.font = `${fontSize}px JetBrains Mono, monospace`;
       for (let i = 0; i < cols; i++) {
         const d = drops[i];
         const ch = chars[Math.floor(Math.random() * chars.length)];
         const x = i * fontSize + (1 - d.z) * 4;
-        ctx.fillStyle = `rgba(34, 211, 238, ${0.18 * d.z})`;
+        ctx.fillStyle = `rgba(217, 119, 69, ${0.14 * d.z})`;
         ctx.fillText(ch, x, d.y);
-        ctx.fillStyle = `rgba(237, 233, 254, ${0.55 * d.z})`;
+        ctx.fillStyle = `rgba(233, 226, 216, ${0.32 * d.z})`;
         ctx.fillText(ch, x, d.y - fontSize);
         d.y += d.speed * (0.8 + d.z);
         if (d.y > h + 40) { d.y = -20; d.speed = 0.5 + Math.random() * 1.4; d.z = 0.4 + Math.random() * 0.8; }

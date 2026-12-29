@@ -79,10 +79,10 @@ export function Skills() {
               <Reveal key={g.title} delay={i * 0.06}>
                 <TiltCard intensity={9} className="h-full">
                   <div className="group relative glass glow-ring p-6 h-full hover-lift overflow-hidden rounded-[22px]">
-                    <div className="absolute -top-16 -right-16 h-44 w-44 rounded-full blur-3xl opacity-30 transition-opacity duration-700 group-hover:opacity-70 pointer-events-none" style={{ background: g.color }} />
+                    <div className="absolute -top-16 -right-16 h-40 w-40 rounded-full blur-3xl opacity-15 transition-opacity duration-700 group-hover:opacity-25 pointer-events-none" style={{ background: g.color }} />
                     <div className="relative flex items-start justify-between gap-3 mb-5">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#00E5FF]/25 to-[#38BDF8]/15 flex items-center justify-center border border-[var(--line)] group-hover:border-[var(--accent)]/50 transition-colors">
+                        <div className="h-10 w-10 rounded-xl bg-[var(--surface-elevated)] flex items-center justify-center border border-[var(--border)] group-hover:border-[var(--border-accent)] transition-colors">
                           <Icon className="h-4 w-4 text-[var(--accent)]" />
                         </div>
                         <h3 className="font-serif text-xl text-[var(--ink-0)]">{g.title}</h3>

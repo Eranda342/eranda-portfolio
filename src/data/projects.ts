@@ -20,8 +20,8 @@ export const projects: Project[] = [
       'Full-Stack Developer',
       'MERN Stack',
     ],
-    gradient: 'from-[#00E5FF]/35 via-[#38BDF8]/25 to-[#0A1029]',
-    accent: '#00E5FF',
+    gradient: 'from-[#D97745]/20 via-[#593726]/20 to-[#171717]',
+    accent: '#D97745',
     matrix: true,
   },
   {
@@ -33,8 +33,8 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/Eranda342/eranda-portfolio.git',
     liveUrl: 'https://eranda.tech',
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vite'],
-    gradient: 'from-[#38BDF8]/30 via-[#00E5FF]/15 to-[#0A1029]',
-    accent: '#38BDF8',
+    gradient: 'from-[#E58A58]/15 via-[#593726]/15 to-[#171717]',
+    accent: '#E58A58',
   },
   {
     title: 'FurnitureViz — Room Designer',
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/Eranda342/FurnitureViz',
     liveUrl: '',
     techStack: ['React', 'Three.js', 'Node.js', 'Express.js', 'MongoDB'],
-    gradient: 'from-[#22D3EE]/30 via-[#00E5FF]/15 to-[#0A1029]',
-    accent: '#22D3EE',
+    gradient: 'from-[#A49B90]/15 via-[#37332F]/20 to-[#171717]',
+    accent: '#A49B90',
   }
 ];

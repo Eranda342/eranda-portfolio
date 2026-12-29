@@ -4,7 +4,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 type Node = { x: number; y: number; z: number; vx: number; vy: number; vz: number };
 
-export function ParticleNetwork({ density = 0.00009, className = '' }: { density?: number; className?: string }) {
+export function ParticleNetwork({ density = 0.00004, className = '' }: { density?: number; className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouse = useRef({ x: -9999, y: -9999, active: false });
   const running = useRef(true);
@@ -18,7 +18,7 @@ export function ParticleNetwork({ density = 0.00009, className = '' }: { density
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d', { alpha: true })!;
-    
+
     // Scale pixel ratio and density by tier
     const pixelRatioScale = tier === 'low' ? 1 : tier === 'medium' ? 1.25 : 1.75;
     let dpr = Math.min(window.devicePixelRatio || 1, pixelRatioScale);
@@ -31,10 +31,10 @@ export function ParticleNetwork({ density = 0.00009, className = '' }: { density
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      
-      const densityMultiplier = tier === 'low' ? 0.3 : tier === 'medium' ? 0.6 : 1;
-      const count = Math.max(20, Math.min(140, Math.floor(w * h * density * densityMultiplier)));
-      
+
+      const densityMultiplier = tier === 'low' ? 0.35 : tier === 'medium' ? 0.65 : 1;
+      const count = Math.max(14, Math.min(55, Math.floor(w * h * density * densityMultiplier)));
+
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -110,9 +110,9 @@ export function ParticleNetwork({ density = 0.00009, className = '' }: { density
           const d2 = dx * dx + dy * dy;
           if (d2 < linkDist * linkDist) {
             const d = Math.sqrt(d2);
-            const alpha = (1 - d / linkDist) * 0.4 * Math.min(a.z, b.z);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
-            ctx.lineWidth = 0.6;
+            const alpha = (1 - d / linkDist) * 0.22 * Math.min(a.z, b.z);
+            ctx.strokeStyle = `rgba(217, 119, 69, ${alpha})`;
+            ctx.lineWidth = 0.5;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -127,9 +127,9 @@ export function ParticleNetwork({ density = 0.00009, className = '' }: { density
           const d2 = dx * dx + dy * dy;
           if (d2 < mouseRadius * mouseRadius) {
             const d = Math.sqrt(d2);
-            const alpha = (1 - d / mouseRadius) * 0.45;
-            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
-            ctx.lineWidth = 0.6;
+            const alpha = (1 - d / mouseRadius) * 0.22;
+            ctx.strokeStyle = `rgba(229, 138, 88, ${alpha})`;
+            ctx.lineWidth = 0.5;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(mx, my);
@@ -139,15 +139,15 @@ export function ParticleNetwork({ density = 0.00009, className = '' }: { density
       }
 
       for (const n of nodes) {
-        const r = 1.2 + n.z * 1.4;
-        const grd = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 4);
-        grd.addColorStop(0, `rgba(34, 211, 238, ${0.7 * n.z})`);
-        grd.addColorStop(1, 'rgba(34, 211, 238, 0)');
+        const r = 0.9 + n.z * 0.9;
+        const grd = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 2.5);
+        grd.addColorStop(0, `rgba(217, 119, 69, ${0.16 * n.z})`);
+        grd.addColorStop(1, 'rgba(217, 119, 69, 0)');
         ctx.fillStyle = grd;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, r * 4, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, r * 2.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = `rgba(237, 233, 254, ${0.9 * n.z})`;
+        ctx.fillStyle = `rgba(233, 226, 216, ${0.34 * n.z})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
         ctx.fill();

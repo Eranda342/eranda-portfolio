@@ -1,46 +1,75 @@
 @keyframes float-slow {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-12px) rotate(1.5deg); }
-}
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 30px rgba(34, 211, 238, 0.15); }
-  50% { box-shadow: 0 0 80px rgba(34, 211, 238, 0.35); }
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-@keyframes gradient-flow {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  50% { transform: translateY(-10px) rotate(1deg); }
 }
 
-.animate-float { animation: float-slow 8s ease-in-out infinite; }
-.animate-pulse-glow { animation: pulse-glow 3.5s ease-in-out infinite; }
-.animate-marquee { animation: marquee 40s linear infinite; }
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(217, 119, 69, 0.22); }
+  50% { box-shadow: 0 0 0 1px rgba(229, 138, 88, 0.42); }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes gradient-flow {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-float {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
 
 .text-gradient {
-  background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 40%, #00E5FF 100%);
+  background: linear-gradient(135deg, #E9E2D8 0%, #D9D1C6 55%, #D97745 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-gradient-accent {
-  background: linear-gradient(135deg, #22D3EE 0%, #38BDF8 50%, #22D3EE 100%);
+  background: linear-gradient(135deg, #D97745 0%, #E58A58 50%, #D97745 100%);
   background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gradient-flow 8s ease infinite;
+  animation: gradient-flow 10s ease infinite;
 }
 
 .shimmer-text {
-  background: linear-gradient(90deg, #555c6d 0%, #F8FAFC 50%, #555c6d 100%);
+  background: linear-gradient(90deg, #77716A 0%, #E9E2D8 50%, #77716A 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -49,26 +78,31 @@
 }
 
 .hover-lift {
-  transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo), border-color 0.4s ease;
 }
+
 .hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5), 0 0 40px rgba(0, 229, 255, 0.25);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.55);
 }
 
 .link-underline {
   position: relative;
 }
+
 .link-underline::after {
   content: '';
   position: absolute;
-  left: 0; bottom: -2px;
-  width: 100%; height: 1px;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
   background: currentColor;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.6s var(--ease-out-expo);
+  transition: transform 0.5s var(--ease-out-expo);
 }
+
 .link-underline:hover::after {
   transform: scaleX(1);
   transform-origin: left;
@@ -76,15 +110,18 @@
 
 .grid-bg {
   background-image:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    linear-gradient(rgba(233, 226, 216, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 226, 216, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 25%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 72%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

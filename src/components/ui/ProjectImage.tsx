@@ -21,10 +21,10 @@ export function ProjectImage({ src, alt, className = '', style }: ProjectImagePr
   return (
     <div className={`relative ${className}`} style={style}>
       {/* Shimmer Placeholder */}
-      <div 
-        className={`absolute inset-0 bg-[#0f172a] animate-pulse transition-opacity duration-500 ease-in-out z-0 ${loaded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+      <div
+        className={`absolute inset-0 bg-[var(--surface-elevated)] animate-pulse transition-opacity duration-500 ease-in-out z-0 ${loaded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
       />
-      
+
       {/* Actual Image */}
       <img
         ref={imgRef}

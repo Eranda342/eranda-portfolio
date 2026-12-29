@@ -93,7 +93,7 @@ export function Work() {
             <Reveal>
               <button 
                 onClick={handleToggle}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full glass hover:bg-white/10 transition-colors text-[var(--ink-0)] font-medium text-sm border border-[var(--accent)]/30 shadow-[0_0_20px_rgba(0,229,255,0.05)] hover:shadow-[0_0_25px_rgba(0,229,255,0.15)] group"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-elevated)] transition-colors text-[var(--text-primary)] font-medium text-sm border border-[var(--border)] hover:border-[var(--border-accent)] group"
               >
                 {expanded ? (
                   <>
@@ -120,7 +120,7 @@ export function FeaturedProjectCard({ p }: { p: Project }) {
     <TiltCard intensity={2} className="h-full">
       <GlassCard glowIntensity="high" accentColor={p.accent} className="group flex flex-col lg:flex-row overflow-hidden">
         {/* Viewport Left */}
-        <div className="lg:w-[55%] relative border-b lg:border-b-0 lg:border-r border-white/5 bg-[#050816]/50 p-6 lg:p-8 flex items-center justify-center isolate">
+        <div className="lg:w-[55%] relative border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] bg-[var(--background-secondary)] p-6 lg:p-8 flex items-center justify-center isolate">
           {p.matrix && (
             <Suspense fallback={null}>
               <MatrixRain className="absolute inset-0 h-full w-full opacity-30 pointer-events-none" />
@@ -129,14 +129,14 @@ export function FeaturedProjectCard({ p }: { p: Project }) {
           <div className={`absolute inset-0 bg-gradient-to-br ${p.gradient} opacity-20 pointer-events-none transition-opacity duration-500 group-hover:opacity-30`} />
           
           <div 
-            className="relative w-full aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-[#0A1029] shadow-[0_20px_50px_rgba(0,229,255,0.1)] group/window isolate transition-transform duration-500 md:group-hover:scale-[1.02]"
+            className="relative w-full aspect-[16/10] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)] shadow-[0_18px_40px_rgba(0,0,0,0.45)] group/window isolate transition-transform duration-500 md:group-hover:scale-[1.015]"
             style={{ containerType: 'size' }}
           >
-            {/* Mac window dots */}
-            <div className="absolute top-0 left-0 w-full h-8 bg-[#0f172a]/80 backdrop-blur-md border-b border-white/5 flex items-center px-4 gap-2 z-20">
-              <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-              <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-              <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+            {/* Window dots */}
+            <div className="absolute top-0 left-0 w-full h-8 bg-[var(--surface)]/90 backdrop-blur-md border-b border-[var(--border-subtle)] flex items-center px-4 gap-2 z-20">
+              <div className="w-2.5 h-2.5 rounded-full bg-[#77716A]/70" />
+              <div className="w-2.5 h-2.5 rounded-full bg-[#A49B90]/55" />
+              <div className="w-2.5 h-2.5 rounded-full bg-[#D97745]/70" />
             </div>
             <ProjectImage 
               src={p.screenshot}
@@ -148,16 +148,16 @@ export function FeaturedProjectCard({ p }: { p: Project }) {
         </div>
 
         {/* Case Study Right */}
-        <div className="lg:w-[45%] p-8 lg:p-10 flex flex-col relative bg-[#050816]/30">
+        <div className="lg:w-[45%] p-8 lg:p-10 flex flex-col relative bg-[var(--surface)]/55">
           <div className="flex items-start justify-between gap-4 mb-6">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-4">
-                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full glass text-[11px] font-mono text-[var(--accent)] border border-[var(--accent)]/20 shadow-[0_0_10px_rgba(0,229,255,0.1)]">
-                  <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-75" /><span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--accent)]" /></span>
+                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[var(--accent-muted)]/40 text-[11px] font-mono text-[var(--accent-hover)] border border-[var(--border-accent)]">
+                  <span className="relative flex h-1.5 w-1.5"><span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--accent)]" /></span>
                   Featured Project
                 </div>
                 {p.ownership && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-[var(--ink-1)]">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[11px] font-mono text-[var(--text-secondary)]">
                     {p.ownership}
                   </span>
                 )}
@@ -173,7 +173,7 @@ export function FeaturedProjectCard({ p }: { p: Project }) {
             <div className="grid grid-cols-2 gap-3 mb-8">
               {Array.isArray(p.metrics) ? (
                 p.metrics.map((metric, i) => (
-                  <div key={i} className="p-3 rounded-lg glass border border-[var(--accent)]/10 bg-[var(--accent)]/5 flex flex-col justify-center items-center text-center h-[72px]">
+                  <div key={i} className="p-3 rounded-lg bg-[var(--surface-elevated)]/80 border border-[var(--border-subtle)] flex flex-col justify-center items-center text-center h-[72px]">
                     <div className="text-sm font-medium text-[var(--ink-0)]">{metric}</div>
                   </div>
                 ))
@@ -240,17 +240,17 @@ export function FeaturedProjectCard({ p }: { p: Project }) {
           <div className="mt-auto space-y-6">
             <div className="flex flex-wrap gap-2">
               {p.techStack.map((s) => (
-                <span key={s} className="px-3 py-1.5 text-xs rounded-full bg-white/5 border border-white/10 text-[var(--ink-1)]">{s}</span>
+                <span key={s} className="px-3 py-1.5 text-xs rounded-full bg-[var(--surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">{s}</span>
               ))}
             </div>
             <div className="flex flex-col sm:flex-row items-center gap-3 pt-6 border-t border-white/5">
               {p.githubUrl && p.githubUrl !== '#' && (
-                <a href={p.githubUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 px-6 py-3 rounded-full glass text-sm font-medium text-[var(--ink-1)] hover:bg-white/10 hover:text-white transition-colors w-full sm:w-auto">
+                <a href={p.githubUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-transparent border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-elevated)] transition-colors w-full sm:w-auto">
                   <Github className="h-4 w-4" /> View Source
                 </a>
               )}
               {p.liveUrl && p.liveUrl !== '#' && (
-                <a href={p.liveUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--accent)] text-[#050816] text-sm font-medium hover:bg-[var(--accent-highlight)] transition-colors shadow-[0_0_20px_rgba(0,229,255,0.3)] w-full sm:w-auto">
+                <a href={p.liveUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--accent)] text-[var(--text-inverse)] text-sm font-medium hover:bg-[var(--accent-hover)] transition-colors w-full sm:w-auto">
                   <ExternalLink className="h-4 w-4" /> Live Demo
                 </a>
               )}
@@ -267,18 +267,18 @@ export function ProjectCard({ p }: { p: Project }) {
     <TiltCard intensity={2} className="h-full">
       <GlassCard glowIntensity="medium" accentColor={p.accent} className="group flex flex-col h-full overflow-hidden">
         {/* Viewport Top */}
-        <div className="relative w-full aspect-[16/10] bg-[#050816]/50 border-b border-white/5 p-4 sm:p-6 flex items-center justify-center isolate">
-          <div className={`absolute inset-0 bg-gradient-to-br ${p.gradient} opacity-20 pointer-events-none transition-opacity duration-500 group-hover:opacity-30`} />
+        <div className="relative w-full aspect-[16/10] bg-[var(--background-secondary)] border-b border-[var(--border-subtle)] p-4 sm:p-6 flex items-center justify-center isolate">
+          <div className={`absolute inset-0 bg-gradient-to-br ${p.gradient} opacity-15 pointer-events-none transition-opacity duration-500 group-hover:opacity-25`} />
           
           <div 
-            className="relative w-full h-full overflow-hidden rounded-lg border border-white/10 bg-[#0A1029] shadow-xl group/window isolate transition-transform duration-500 md:group-hover:scale-[1.02]"
+            className="relative w-full h-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)] shadow-xl group/window isolate transition-transform duration-500 md:group-hover:scale-[1.015]"
             style={{ containerType: 'size' }}
           >
-            {/* Mac window dots */}
-            <div className="absolute top-0 left-0 w-full h-6 bg-[#0f172a]/80 backdrop-blur-md border-b border-white/5 flex items-center px-3 gap-1.5 z-20">
-              <div className="w-2 h-2 rounded-full bg-red-500/80" />
-              <div className="w-2 h-2 rounded-full bg-yellow-500/80" />
-              <div className="w-2 h-2 rounded-full bg-green-500/80" />
+            {/* Window dots */}
+            <div className="absolute top-0 left-0 w-full h-6 bg-[var(--surface)]/90 backdrop-blur-md border-b border-[var(--border-subtle)] flex items-center px-3 gap-1.5 z-20">
+              <div className="w-2 h-2 rounded-full bg-[#77716A]/70" />
+              <div className="w-2 h-2 rounded-full bg-[#A49B90]/55" />
+              <div className="w-2 h-2 rounded-full bg-[#D97745]/70" />
             </div>
             <ProjectImage 
               src={p.screenshot}
@@ -290,15 +290,15 @@ export function ProjectCard({ p }: { p: Project }) {
         </div>
 
         {/* Info Bottom */}
-        <div className="p-6 sm:p-8 flex flex-col flex-1 relative bg-[#050816]/30">
+        <div className="p-6 sm:p-8 flex flex-col flex-1 relative bg-[var(--surface)]/55">
           <div className="flex items-start justify-between gap-4 mb-4">
             <div className="flex flex-col gap-2">
               {p.ownership && (
-                <span className="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-[var(--accent)]">
+                <span className="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[11px] font-mono text-[var(--accent)]">
                   {p.ownership}
                 </span>
               )}
-              <h3 className="font-serif text-2xl text-[var(--ink-0)] leading-tight">{p.title}</h3>
+              <h3 className="font-serif text-2xl text-[var(--text-primary)] leading-tight">{p.title}</h3>
             </div>
             <div className="flex items-center gap-2">
               {p.githubUrl && p.githubUrl !== '#' && (

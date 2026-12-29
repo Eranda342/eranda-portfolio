@@ -48,9 +48,9 @@ export function WaveBackground({ className = '' }: { className?: string }) {
       ctx.clearRect(0, 0, w, h);
 
       const layers = [
-        { amp: 60, freq: 0.0035, speed: 1.0, y: h * 0.55, color: 'rgba(0, 229, 255, 0.18)' },
-        { amp: 80, freq: 0.0028, speed: 0.7, y: h * 0.65, color: 'rgba(56, 189, 248, 0.14)' },
-        { amp: 110, freq: 0.0022, speed: 0.4, y: h * 0.78, color: 'rgba(34, 211, 238, 0.10)' },
+        { amp: 60, freq: 0.0035, speed: 1.0, y: h * 0.55, color: 'rgba(217, 119, 69, 0.075)' },
+        { amp: 80, freq: 0.0028, speed: 0.7, y: h * 0.65, color: 'rgba(233, 226, 216, 0.035)' },
+        { amp: 110, freq: 0.0022, speed: 0.4, y: h * 0.78, color: 'rgba(89, 55, 38, 0.14)' },
       ];
       for (const l of layers) {
         ctx.beginPath();
@@ -65,7 +65,7 @@ export function WaveBackground({ className = '' }: { className?: string }) {
         ctx.closePath();
         const grd = ctx.createLinearGradient(0, l.y - l.amp, 0, h);
         grd.addColorStop(0, l.color);
-        grd.addColorStop(1, 'rgba(10, 12, 16, 0)');
+        grd.addColorStop(1, 'rgba(23, 23, 23, 0)');
         ctx.fillStyle = grd;
         ctx.fill();
       }

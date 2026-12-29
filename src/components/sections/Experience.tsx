@@ -9,7 +9,7 @@ const journeyData = [
   {
     title: 'Education',
     icon: GraduationCap,
-    accent: '#00E5FF',
+    accent: '#D97745',
     content: (
       <>
         <h4 className="text-lg font-semibold text-[var(--ink-0)] mb-1">BSc (Hons) Computer Science</h4>
@@ -30,7 +30,7 @@ const journeyData = [
   {
     title: 'Current Focus',
     icon: Code2,
-    accent: '#38BDF8',
+    accent: '#E58A58',
     content: (
       <div className="space-y-6">
         <div>
@@ -51,7 +51,7 @@ const journeyData = [
   {
     title: 'Career Goals',
     icon: Target,
-    accent: '#22D3EE',
+    accent: '#A49B90',
     content: (
       <div className="space-y-6">
         <ul className="space-y-3">
@@ -113,9 +113,9 @@ export function Experience() {
               <Reveal key={card.title} delay={i * 0.1}>
                 <TiltCard intensity={3} className="h-full">
                   <GlassCard glowIntensity="medium" accentColor={card.accent} className="p-8 h-full flex flex-col relative overflow-hidden group">
-                    <div className="absolute -top-24 -right-24 h-48 w-48 rounded-full blur-3xl opacity-20 transition-opacity duration-700 group-hover:opacity-40 pointer-events-none" style={{ background: card.accent }} />
+                    <div className="absolute -top-24 -right-24 h-44 w-44 rounded-full blur-3xl opacity-12 transition-opacity duration-700 group-hover:opacity-20 pointer-events-none" style={{ background: card.accent }} />
                     <div className="flex items-center gap-4 mb-8">
-                      <div className="h-12 w-12 rounded-xl glass flex items-center justify-center border border-[var(--accent)]/20 shadow-[0_0_15px_rgba(0,229,255,0.1)] group-hover:scale-110 transition-transform duration-500" style={{ '--accent': card.accent } as React.CSSProperties}>
+                      <div className="h-12 w-12 rounded-xl bg-[var(--surface-elevated)] flex items-center justify-center border border-[var(--border)] group-hover:border-[var(--border-accent)] transition-colors duration-300" style={{ '--accent': card.accent } as React.CSSProperties}>
                         <Icon className="h-6 w-6 text-[var(--accent)]" />
                       </div>
                       <h3 className="font-serif text-2xl text-[var(--ink-0)]">{card.title}</h3>

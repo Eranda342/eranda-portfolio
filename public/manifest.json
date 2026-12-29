@@ -4,8 +4,8 @@
   "description": "Portfolio of Eranda Buddhika, Computer Science Graduate and Full-Stack Developer based in Sri Lanka.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050816",
-  "theme_color": "#0A1029",
+  "background_color": "#171717",
+  "theme_color": "#1C1B19",
   "icons": [
     {
       "src": "/icon-192.png",

@@ -7,7 +7,7 @@ import { useInViewMount } from '../../hooks/useInViewMount';
 import { aboutData } from '../../data/about';
 import { siteConfig } from '../../config/site';
 import { Container } from '../ui/Container';
-import photo from '../../imports/Me-optimized.jpg';
+import photo from '../../imports/Me-optimized.webp';
 
 const WaveBackground = lazy(() => import('../webgl/WaveBackground').then(m => ({ default: m.WaveBackground })));
 
@@ -26,19 +26,19 @@ export function About() {
           </Suspense>
         )}
       </div>
-      <motion.div style={{ y }} className="absolute -left-32 top-1/4 h-[400px] w-[400px] rounded-full bg-[#00E5FF]/10 blur-[120px]" />
-      <motion.div style={{ y }} className="absolute -right-32 bottom-1/4 h-[400px] w-[400px] rounded-full bg-[#38BDF8]/10 blur-[120px]" />
+      <motion.div style={{ y }} className="absolute -left-32 top-1/4 h-[360px] w-[360px] rounded-full bg-[#D97745]/[0.04] blur-[140px]" />
+      <motion.div style={{ y }} className="absolute -right-32 bottom-1/4 h-[360px] w-[360px] rounded-full bg-[#E9E2D8]/[0.025] blur-[130px]" />
 
       <Container className="relative">
         <div className="grid lg:grid-cols-12 gap-x-12 gap-y-16 items-start">
-          
+
           {/* ── LEFT COLUMN: label + heading + identity badge ── */}
           <div className="lg:col-span-4 flex flex-col gap-6">
             <Reveal>
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--ink-3)]">— About</p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="font-serif leading-tight text-white whitespace-pre-line" style={{ fontSize: 'var(--text-h2)' }}>
+              <h2 className="font-serif leading-tight text-[var(--text-primary)] whitespace-pre-line" style={{ fontSize: 'var(--text-h2)' }}>
                 {aboutData.heading}
               </h2>
             </Reveal>
@@ -71,15 +71,15 @@ export function About() {
                   <div
                     key={s.v}
                     className="glass rounded-2xl p-5 flex flex-col justify-center"
-                    style={{ border: '1px solid rgba(34,211,238,0.20)' }}
+                    style={{ border: '1px solid var(--border-subtle)' }}
                   >
                     <div
                       className="font-serif text-xl sm:text-2xl leading-tight"
-                      style={{ color: '#ffffff', fontWeight: 700 }}
+                      style={{ color: 'var(--text-primary)', fontWeight: 700 }}
                     >
                       {s.k}
                     </div>
-                    <div className="mt-2 text-xs" style={{ color: '#94A3B8' }}>{s.v}</div>
+                    <div className="mt-2 text-xs" style={{ color: 'var(--text-secondary)' }}>{s.v}</div>
                   </div>
                 ))}
               </div>
@@ -98,26 +98,16 @@ export function About() {
                     <ImageWithFallback
                       src={photo}
                       alt={siteConfig.name}
-                      width={1000}
-                      height={1333}
+                      width={600}
+                      height={800}
                       loading="lazy"
                       decoding="async"
                       className="absolute inset-0 h-full w-full object-cover object-top"
                       style={{
-                        mixBlendMode: 'lighten',
                         display: 'block',
-                        filter: 'grayscale(100%) contrast(1.1) brightness(1.05)',
-                        maskImage: 'linear-gradient(to bottom, black 0%, black 40%, transparent 100%)',
-                        WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 40%, transparent 100%)',
-                      }}
-                    />
-                    <div
-                      className="absolute inset-0 pointer-events-none"
-                      style={{
-                        background: 'linear-gradient(170deg, rgba(34,211,238,0.14) 0%, rgba(56,189,248,0.10) 60%, rgba(0,229,255,0.06) 100%)',
-                        mixBlendMode: 'color',
-                        maskImage: 'linear-gradient(to bottom, black 0%, black 40%, transparent 100%)',
-                        WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 40%, transparent 100%)',
+                        filter: 'grayscale(100%) contrast(1.06) brightness(1.02)',
+                        maskImage: 'linear-gradient(to bottom, black 0%, black 58%, transparent 100%)',
+                        WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 58%, transparent 100%)',
                       }}
                     />
                   </div>
